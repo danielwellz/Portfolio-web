@@ -1,36 +1,117 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Danial Hendi Portfolio
 
-## Getting Started
+Production-ready personal portfolio for a senior backend-heavy full-stack / platform engineer.
 
-First, run the development server:
+## What this site communicates
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Senior-level platform and backend ownership
+- Reliability-first engineering (workers, observability, CI gates, deployment assets)
+- AI/RAG implementation with disciplined system design
+- Credible case-study storytelling for experienced hiring managers
+
+## Stack
+
+- Next.js (App Router)
+- TypeScript
+- Tailwind CSS v4
+- Static export (`output: export`) for Vercel, Netlify, or any static host
+
+## Project structure
+
+```text
+src/
+  app/
+    case-studies/[slug]/
+      page.tsx
+      not-found.tsx
+    globals.css
+    layout.tsx
+    page.tsx
+    robots.ts
+    sitemap.ts
+  components/
+    architecture-flow.tsx
+    case-study-card.tsx
+    contact-list.tsx
+    experience-timeline.tsx
+    section-heading.tsx
+    section.tsx
+    site-header.tsx
+    skill-matrix.tsx
+  lib/
+    site-data.ts
+    types.ts
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Local development
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+## Quality checks
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run typecheck
+npm run lint
+npm run build
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Run production build locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```bash
+npm run build
+npm start
+```
 
-## Deploy on Vercel
+This serves the exported static output from `out/`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Vercel
+
+- Import the repo in Vercel.
+- Build command: `npm run build`
+- Output directory: `out`
+
+### Netlify
+
+- Build command: `npm run build`
+- Publish directory: `out`
+
+### Any static hosting
+
+- Run `npm run build`
+- Upload the generated `out/` directory
+
+## Configuration
+
+Set `NEXT_PUBLIC_SITE_URL` to your deployed domain for canonical URLs, sitemap, and robots metadata.
+
+Example:
+
+```bash
+NEXT_PUBLIC_SITE_URL=https://your-domain.com
+```
+
+## Content updates
+
+Edit `src/lib/site-data.ts` to update:
+
+- positioning and hero copy
+- case studies and architecture details
+- skills and experience
+- contact links
+
+## Resume asset
+
+The resume download links point to `public/Danial-Hendi-Resume.pdf`.
+
+To replace it with a newer file, keep the same filename/path:
+
+```bash
+cp /path/to/your-latest-resume.pdf public/Danial-Hendi-Resume.pdf
+```
